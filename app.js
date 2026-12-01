@@ -16,8 +16,24 @@ window.CONFIG = {
   // Upsell "Como Fazer Ele Voltar em 10 Passos" (página de resultado).
   // Sem link, o botão abre o WhatsApp com uma mensagem pronta.
   CHECKOUT_UPSELL: 'https://pay.kiwify.com.br/nGmckGX',
-  UPSELL_PRECO: '19,90'
+  UPSELL_PRECO: '19,90',
+  // Pixel da Meta (Facebook/Instagram Ads)
+  PIXEL_ID: '701745945055504'
 };
+
+/* ---------- Pixel da Meta ---------- */
+(function(){
+  if (!window.CONFIG.PIXEL_ID || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.CONFIG.PIXEL_ID);
+  fbq('track', 'PageView');
+})();
+// Dispara um evento do Pixel sem quebrar a página se o Pixel estiver bloqueado
+window.rastrear = function(evento, dados){ try { window.fbq && fbq('track', evento, dados || {}); } catch(e){} };
 
 /* ---------- utilidades ---------- */
 const MA = {};

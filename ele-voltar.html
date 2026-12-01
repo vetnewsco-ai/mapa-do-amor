@@ -75,6 +75,8 @@
   document.getElementById('cta').href = CONFIG.CHECKOUT_UPSELL ||
     'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Oi! Fiz o Mapa do Amor e quero o guia Como Superar Ele em 10 Passos.');
   if (!CONFIG.CHECKOUT_UPSELL) document.getElementById('cta').target = '_blank';
+  rastrear('ViewContent',{content_name:'Como Superar Ele',value:19.90,currency:'BRL'});
+  document.getElementById('cta').addEventListener('click', () => rastrear('InitiateCheckout',{content_name:'Como Superar Ele',value:19.90,currency:'BRL'}));
   const D = MA.le('mapa-amor');
   if (D && D.nome) {
     const pn = MA.primeiroNome(D.nome), st = (D.respostas || {}).status;

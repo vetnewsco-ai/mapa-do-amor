@@ -180,7 +180,7 @@ PERGUNTAS.forEach((p,i)=>{
 let cur=0;
 function go(n){ steps[cur].classList.remove('on'); cur=n; steps[cur].classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
 function goId(id){ go(steps.findIndex(s=>s.id===id)); }
-document.querySelectorAll('[data-go="next"]').forEach(b=>b.onclick=()=>go(cur+1));
+document.querySelectorAll('[data-go="next"]').forEach(b=>b.onclick=()=>{ if(cur===0) rastrear('ViewContent',{content_name:'Quiz Mapa do Amor'}); go(cur+1); });
 document.querySelectorAll('[data-go="checkout"]').forEach(b=>b.onclick=()=>{ document.getElementById('email2').value=''; goId('s-checkout'); });
 document.querySelectorAll('.preco').forEach(e=>e.textContent=CONFIG.PRECO);
 document.querySelectorAll('.preco-cheio').forEach(e=>e.textContent=CONFIG.PRECO_CHEIO);
@@ -201,6 +201,7 @@ document.getElementById('f-dados').onsubmit=e=>{
   D={nome,nasc,email,respostas:R}; M=MA.calcula(nome,nasc);
   MA.guarda('mapa-amor',D);
   MA.salvaLead({etapa:'quiz',nome,nascimento:nasc,email,padrao:R.padrao||''});
+  rastrear('Lead',{content_name:'Quiz Mapa do Amor'});
   calcular();
 };
 
@@ -240,8 +241,9 @@ document.getElementById('f-check').onsubmit=e=>{
   err.textContent='';
   D.telefone=tel; MA.guarda('mapa-amor',D);
   MA.salvaLead({etapa:'checkout',nome:D.nome,nascimento:D.nasc,email:D.email,telefone:tel,padrao:R.padrao||''});
+  rastrear('InitiateCheckout',{content_name:'Mapa do Amor',value:9.90,currency:'BRL'});
   if(!CONFIG.CHECKOUT_URL){ alert('Checkout ainda não configurado (CONFIG.CHECKOUT_URL em app.js). Abrindo o resultado para teste.'); location.href='resultado.html'; return; }
-  setTimeout(()=>location.href=CONFIG.CHECKOUT_URL,400);
+  setTimeout(()=>location.href=CONFIG.CHECKOUT_URL,600);
 };
 </script>
 </body>
