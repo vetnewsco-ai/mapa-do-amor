@@ -17,7 +17,7 @@ window.CONFIG = {
   WHATSAPP: '5531995618248',
   // Upsell "Comment l'oublier en 10 étapes" (página de resultado e ele-voltar.html).
   // Sem link, o botão abre o WhatsApp com uma mensagem pronta.
-  CHECKOUT_UPSELL: 'https://pay.kiwify.com.br/nGmckGX',
+  CHECKOUT_UPSELL: 'https://pay.kiwify.com/KEmoeQ3', // checkout França (EUR), antigo BR: pay.kiwify.com.br/nGmckGX
   UPSELL_PRECO: '19,90',
   // Pixel da Meta (Facebook/Instagram Ads)
   PIXEL_ID: '701745945055504'
