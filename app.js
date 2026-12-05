@@ -20,7 +20,7 @@ window.CONFIG = {
   CHECKOUT_UPSELL: 'https://pay.kiwify.com/KEmoeQ3', // checkout França (EUR), antigo BR: pay.kiwify.com.br/nGmckGX
   UPSELL_PRECO: '19,90',
   // Pixel da Meta (Facebook/Instagram Ads)
-  PIXEL_ID: '701745945055504'
+  PIXEL_ID: '1182893744227762'
 };
 
 /* ---------- Pixel da Meta ---------- */
