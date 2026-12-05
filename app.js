@@ -1,8 +1,9 @@
 /* ============================================================
-   MAPA DO AMOR — configuração e motor de cálculo
+   CARTE DE L'AMOUR (ex-Mapa do Amor) — configuração e motor de cálculo
+   Versão França: textos em francês, preços em euro.
    ============================================================ */
 window.CONFIG = {
-  // 1) Link do checkout Kiwify do produto de R$ 9,90 (ex.: https://pay.kiwify.com.br/XXXXXXX)
+  // 1) Link do checkout Kiwify do produto de 9,90 € (ex.: https://pay.kiwify.com.br/XXXXXXX)
   CHECKOUT_URL: 'https://pay.kiwify.com.br/Vf6sJnV',
   // 2) Google Form para salvar os leads (deixe vazio para não salvar)
   //    action = https://docs.google.com/forms/d/e/<ID>/formResponse
@@ -10,10 +11,11 @@ window.CONFIG = {
     action: '',
     fields: { etapa: '', nome: '', nascimento: '', email: '', telefone: '', padrao: '' } // entry.xxxxx
   },
-  PRECO: '9,90',
-  PRECO_CHEIO: '49,90',
+  PRECO: '9,90',          // exibido como "9,90 €"
+  PRECO_CHEIO: '49,90',   // preço riscado
+  MOEDA: 'EUR',           // moeda enviada ao Pixel
   WHATSAPP: '5531995618248',
-  // Upsell "Como Fazer Ele Voltar em 10 Passos" (página de resultado).
+  // Upsell "Comment l'oublier en 10 étapes" (página de resultado e ele-voltar.html).
   // Sem link, o botão abre o WhatsApp com uma mensagem pronta.
   CHECKOUT_UPSELL: 'https://pay.kiwify.com.br/nGmckGX',
   UPSELL_PRECO: '19,90',
@@ -28,7 +30,7 @@ window.CONFIG = {
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  document,'script','https://connect.facebook.net/fr_FR/fbevents.js');
   fbq('init', window.CONFIG.PIXEL_ID);
   fbq('track', 'PageView');
 })();
@@ -62,85 +64,85 @@ MA.calcula = function(nome, nascimento){ // nascimento = 'AAAA-MM-DD'
   return { expressao, destino, amor, anoPessoal, janelas, letrasAfinidade, perfil: MA.PERFIS[amor] };
 };
 
-MA.mesNome = dt => dt.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+MA.mesNome = dt => dt.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
 
 /* ---------- 9 perfis do par compatível ---------- */
 MA.PERFIS = {
- 1:{titulo:'O Protetor Determinado', cor:['#e9c98b','#b8743a'],
-   essencia:'Um homem de atitude, que sabe o que quer e não brinca com os sentimentos de quem escolhe. Ele não fica em cima do muro: quando decide, decide você.',
-   traços:['Postura firme, olhar direto, presença que se nota ao entrar num lugar','Independente, trabalhador, tem metas claras','Fala pouco sobre sentimentos, mas demonstra em atitudes','Gosta de resolver os problemas de quem ama'],
-   ama:'Ele ama protegendo. Vai querer te ver segura, vai lembrar do que você disse que precisava, vai aparecer quando você menos espera — mas precisa sentir que você admira quem ele é.',
-   reconhecer:'Ele vai te chamar atenção por uma conversa sobre planos e futuro, não por elogios vazios. Normalmente surge em ambientes de trabalho, cursos ou por indicação de alguém próximo.',
-   cuidado:'Não confunda o Protetor com o controlador. O verdadeiro te dá segurança e liberdade; o falso te dá ciúme e cobrança.'},
- 2:{titulo:'O Parceiro Sensível', cor:['#f2a7b8','#9b4f7a'],
-   essencia:'Um homem gentil, que escuta de verdade e enxerga você por inteiro. Com ele, você não precisa implorar por atenção — ela simplesmente vem.',
-   traços:['Sorriso calmo, voz tranquila, jeito acolhedor','Detalhista, lembra datas e pequenas coisas','Leal, valoriza família e amizades antigas','Evita brigas e busca conversa'],
-   ama:'Ele ama cuidando dos detalhes: a mensagem de bom dia, o “chegou bem?”, o café do jeito que você gosta. É o tipo de amor que cura o que os outros quebraram.',
-   reconhecer:'Costuma surgir de forma discreta — alguém que já estava por perto e você nunca reparou. A conexão nasce de conversas longas e sem pressa.',
-   cuidado:'Ele não disputa sua atenção com homens barulhentos. Se você só olhar para quem te causa ansiedade, vai deixá-lo passar.'},
- 3:{titulo:'O Encantador Leve', cor:['#ffd38a','#e87a96'],
-   essencia:'Um homem alegre, comunicativo, que traz leveza para os seus dias. Com ele, o amor volta a ter graça.',
-   traços:['Sorriso fácil e senso de humor marcante','Criativo, gosta de música, viagens e novidades','Sociável, tem muitos amigos','Expressa o que sente com palavras'],
-   ama:'Ele ama te fazendo rir e te tirando da rotina. Surpresas, programas diferentes, mensagens engraçadas. Ao lado dele você se sente viva de novo.',
-   reconhecer:'Aparece em eventos sociais, festas de amigos ou em situações inesperadas. A química é rápida — a conversa flui como se vocês já se conhecessem.',
-   cuidado:'O Encantador verdadeiro mantém a palavra. Se ele só encanta e some, não é ele — é a repetição do seu padrão.'},
- 4:{titulo:'O Homem Porto-Seguro', cor:['#a8d5ba','#3f7a62'],
-   essencia:'Estável, confiável, constante. O tipo de homem que faz o que diz e diz o que faz. Com ele, a ansiedade dá lugar à paz.',
-   traços:['Aparência cuidada, estilo discreto','Organizado, responsável com dinheiro e compromisso','Paciente, prefere construir devagar','Dá valor à casa, à rotina e à família'],
-   ama:'Ele ama construindo. Não promete o mundo no primeiro encontro, mas está lá no décimo, no centésimo. É amor de verdade, sem montanha-russa.',
-   reconhecer:'A aproximação é gradual. Ele vai te mostrar quem é com o tempo — e você vai perceber que nunca se sentiu tão tranquila com alguém.',
-   cuidado:'Depois de tantas decepções, a calma pode parecer “falta de química”. Não é. É saúde emocional.'},
- 5:{titulo:'O Aventureiro Apaixonado', cor:['#f7b267','#c0392b'],
-   essencia:'Intenso, curioso, cheio de vida. Um homem que te desperta e te convida a viver coisas que você nunca viveu.',
-   traços:['Energia magnética, olhar intenso','Gosta de liberdade, viagens e experiências','Inteligente, aprende rápido, conversa sobre tudo','Espontâneo e apaixonado'],
-   ama:'Ele ama com paixão e presença. Quando está com você, está inteiro. O segredo com ele é parceria: aventura junto, não presa.',
-   reconhecer:'Costuma surgir em momentos de mudança na sua vida — viagem, cidade nova, novo emprego, novo hobby.',
-   cuidado:'Você merece o aventureiro que te inclui nos planos, não o que te deixa esperando entre uma aventura e outra.'},
- 6:{titulo:'O Companheiro de Alma', cor:['#f2a7b8','#e9c98b'],
-   essencia:'O número 6 é a vibração máxima do amor na numerologia. É o homem que quer família, lar e alguém para cuidar — e ser cuidado.',
-   traços:['Carinhoso, afetuoso, gosta de contato','Responsável, adora crianças e animais','Romântico à moda antiga','Justo, defende quem ama'],
-   ama:'Ele ama com devoção. Vai te apresentar para a família cedo, vai querer planos a dois, vai te fazer sentir escolhida todos os dias.',
-   reconhecer:'Muitas vezes chega por meio de família, amigos em comum ou ambientes de fé e comunidade. A sensação é de “reencontro”.',
-   cuidado:'Ele se doa muito — e espera reciprocidade. Não é sobre você se anular de novo: é sobre os dois cuidarem.'},
- 7:{titulo:'O Sábio Profundo', cor:['#b8a9e8','#4b3a8f'],
-   essencia:'Reservado, inteligente, misterioso. Um homem que não se abre para qualquer pessoa — mas quando se abre, é para sempre.',
-   traços:['Olhar observador, jeito mais quieto','Gosta de ler, estudar, refletir','Espiritualizado ou muito racional','Fiel e seletivo'],
-   ama:'Ele ama com profundidade. Conversas até de madrugada, cumplicidade intelectual, um amor que vai além da aparência.',
-   reconhecer:'Aparece em lugares de conhecimento ou silêncio: cursos, livrarias, retiros, ambientes online de interesse comum.',
-   cuidado:'Ele precisa de espaço para pensar. Distância não é desinteresse — mas silêncio sem explicação constante é sinal de alerta.'},
- 8:{titulo:'O Realizador Poderoso', cor:['#e9c98b','#5a2140'],
-   essencia:'Ambicioso, confiante, bem-sucedido ou a caminho disso. Um homem que admira mulheres fortes e quer uma parceira à altura.',
-   traços:['Elegante, postura de liderança','Focado em carreira e conquistas','Generoso com quem ama','Prático e decidido'],
-   ama:'Ele ama prosperando junto. Vai querer dividir conquistas, te levar a lugares novos e construir patrimônio e história a dois.',
-   reconhecer:'Surge em ambientes profissionais, de negócios ou de crescimento pessoal. Ele nota a sua força antes da sua aparência.',
-   cuidado:'Poder sem respeito é ego. O verdadeiro 8 te trata como sócia da vida, não como troféu.'},
- 9:{titulo:'O Romântico Generoso', cor:['#f2a7b8','#7a3b69'],
-   essencia:'Compassivo, maduro, de coração enorme. Um homem que já viveu dores também e por isso sabe valorizar um amor verdadeiro.',
-   traços:['Olhar gentil, jeito acolhedor','Humano, ajuda os outros sem esperar retorno','Artístico ou muito sensível','Maduro emocionalmente'],
-   ama:'Ele ama com entrega e perdão. Entende suas cicatrizes porque também tem as dele. É o amor que fecha ciclos.',
-   reconhecer:'A conexão costuma vir depois de um encerramento importante na sua vida — como se o universo abrisse espaço para ele chegar.',
-   cuidado:'Ele não vem para ser salvo, nem para te salvar. Vem para caminhar junto.'}
+ 1:{titulo:'Le Protecteur Déterminé', cor:['#e9c98b','#b8743a'],
+   essencia:'Un homme d’action, qui sait ce qu’il veut et qui ne joue pas avec les sentiments de celle qu’il choisit. Il ne reste pas sur la réserve : quand il décide, c’est vous qu’il choisit.',
+   traços:['Allure assurée, regard direct, une présence qu’on remarque dès qu’il entre dans une pièce','Indépendant, travailleur, avec des objectifs clairs','Parle peu de ses sentiments, mais les prouve par ses actes','Aime régler les problèmes de ceux qu’il aime'],
+   ama:'Il aime en protégeant. Il voudra vous savoir en sécurité, se souviendra de ce dont vous aviez besoin, apparaîtra quand vous ne l’attendez pas — mais il a besoin de sentir que vous admirez l’homme qu’il est.',
+   reconhecer:'Il attirera votre attention par une conversation sur l’avenir et les projets, pas par des compliments vides. Il apparaît souvent au travail, lors d’une formation ou par l’intermédiaire d’un proche.',
+   cuidado:'Ne confondez pas le Protecteur avec le contrôleur. Le vrai vous donne de la sécurité et de la liberté ; le faux vous donne de la jalousie et des reproches.'},
+ 2:{titulo:'Le Partenaire Sensible', cor:['#f2a7b8','#9b4f7a'],
+   essencia:'Un homme doux, qui écoute vraiment et qui vous voit tout entière. Avec lui, vous n’avez pas besoin de mendier de l’attention — elle vient d’elle-même.',
+   traços:['Sourire calme, voix posée, présence rassurante','Attentif aux détails, se souvient des dates et des petites choses','Loyal, attaché à sa famille et à ses vieilles amitiés','Évite les disputes et préfère le dialogue'],
+   ama:'Il aime en prenant soin des détails : le message du matin, le « tu es bien rentrée ? », le café comme vous l’aimez. C’est le genre d’amour qui répare ce que les autres ont brisé.',
+   reconhecer:'Il arrive souvent discrètement — quelqu’un qui était déjà là et que vous n’aviez jamais remarqué. Le lien naît de longues conversations, sans précipitation.',
+   cuidado:'Il ne se bat pas pour votre attention face aux hommes bruyants. Si vous ne regardez que ceux qui vous rendent anxieuse, vous le laisserez passer.'},
+ 3:{titulo:'Le Charmeur Solaire', cor:['#ffd38a','#e87a96'],
+   essencia:'Un homme joyeux, bavard, qui apporte de la légèreté à vos journées. Avec lui, l’amour retrouve sa saveur.',
+   traços:['Sourire facile et un vrai sens de l’humour','Créatif, aime la musique, les voyages et la nouveauté','Sociable, entouré de nombreux amis','Exprime ce qu’il ressent avec des mots'],
+   ama:'Il aime en vous faisant rire et en vous sortant de la routine. Surprises, sorties différentes, messages drôles. À ses côtés, vous vous sentez à nouveau vivante.',
+   reconhecer:'Il apparaît lors de soirées, chez des amis ou dans des situations inattendues. L’alchimie est immédiate — la conversation coule comme si vous vous connaissiez déjà.',
+   cuidado:'Le vrai Charmeur tient parole. S’il ne fait que charmer puis disparaît, ce n’est pas lui — c’est la répétition de votre schéma.'},
+ 4:{titulo:'L’Homme Port d’Attache', cor:['#a8d5ba','#3f7a62'],
+   essencia:'Stable, fiable, constant. Le genre d’homme qui fait ce qu’il dit et dit ce qu’il fait. Avec lui, l’anxiété laisse place à la paix.',
+   traços:['Apparence soignée, style discret','Organisé, sérieux avec l’argent et les engagements','Patient, préfère construire pas à pas','Attaché à son foyer, à la routine et à la famille'],
+   ama:'Il aime en construisant. Il ne promet pas la lune au premier rendez-vous, mais il est toujours là au dixième, au centième. C’est de l’amour vrai, sans montagnes russes.',
+   reconhecer:'Le rapprochement est progressif. Il vous montrera qui il est avec le temps — et vous réaliserez que vous ne vous êtes jamais sentie aussi sereine avec quelqu’un.',
+   cuidado:'Après tant de déceptions, le calme peut ressembler à un « manque d’alchimie ». Ce n’en est pas un. C’est de la santé émotionnelle.'},
+ 5:{titulo:'L’Aventurier Passionné', cor:['#f7b267','#c0392b'],
+   essencia:'Intense, curieux, plein de vie. Un homme qui vous réveille et vous invite à vivre ce que vous n’avez jamais vécu.',
+   traços:['Énergie magnétique, regard intense','Aime la liberté, les voyages et les expériences','Intelligent, apprend vite, peut parler de tout','Spontané et passionné'],
+   ama:'Il aime avec passion et présence. Quand il est avec vous, il est entièrement là. Le secret avec lui, c’est d’être partenaires : l’aventure à deux, pas la cage.',
+   reconhecer:'Il surgit souvent dans les moments de changement de votre vie — un voyage, une nouvelle ville, un nouveau travail, une nouvelle passion.',
+   cuidado:'Vous méritez l’aventurier qui vous inclut dans ses projets, pas celui qui vous fait attendre entre deux aventures.'},
+ 6:{titulo:'L’Âme Sœur', cor:['#f2a7b8','#e9c98b'],
+   essencia:'Le 6 est la vibration la plus forte de l’amour en numérologie. C’est l’homme qui veut une famille, un foyer et quelqu’un à chérir — et qui veut être chéri en retour.',
+   traços:['Tendre, affectueux, aime le contact','Responsable, adore les enfants et les animaux','Romantique à l’ancienne','Juste, défend ceux qu’il aime'],
+   ama:'Il aime avec dévotion. Il vous présentera vite à sa famille, voudra faire des projets à deux et vous fera sentir choisie chaque jour.',
+   reconhecer:'Il arrive souvent par la famille, des amis communs ou des lieux de foi et de communauté. On a l’impression de « se retrouver ».',
+   cuidado:'Il donne beaucoup — et attend la réciprocité. Il ne s’agit pas de vous effacer à nouveau : il s’agit de prendre soin l’un de l’autre.'},
+ 7:{titulo:'Le Sage Profond', cor:['#b8a9e8','#4b3a8f'],
+   essencia:'Réservé, intelligent, mystérieux. Un homme qui ne s’ouvre pas à n’importe qui — mais quand il s’ouvre, c’est pour toujours.',
+   traços:['Regard observateur, tempérament plutôt calme','Aime lire, apprendre, réfléchir','Spirituel ou très rationnel','Fidèle et sélectif'],
+   ama:'Il aime en profondeur. Des conversations jusqu’au bout de la nuit, une complicité intellectuelle, un amour qui va au-delà de l’apparence.',
+   reconhecer:'Il apparaît dans des lieux de savoir ou de calme : formations, librairies, retraites, communautés en ligne autour d’une passion commune.',
+   cuidado:'Il a besoin d’espace pour réfléchir. La distance n’est pas du désintérêt — mais des silences répétés sans explication sont un signal d’alerte.'},
+ 8:{titulo:'Le Bâtisseur Ambitieux', cor:['#e9c98b','#5a2140'],
+   essencia:'Ambitieux, sûr de lui, qui a réussi ou qui est en train de réussir. Un homme qui admire les femmes fortes et qui veut une partenaire à sa hauteur.',
+   traços:['Élégant, allure de leader','Concentré sur sa carrière et ses réussites','Généreux avec ceux qu’il aime','Pragmatique et décidé'],
+   ama:'Il aime en prospérant à deux. Il voudra partager ses réussites, vous emmener découvrir de nouveaux lieux et construire un patrimoine et une histoire à deux.',
+   reconhecer:'Il apparaît dans des milieux professionnels, d’affaires ou de développement personnel. Il remarque votre force avant votre apparence.',
+   cuidado:'Le pouvoir sans respect, c’est de l’ego. Le vrai 8 vous traite comme une partenaire de vie, pas comme un trophée.'},
+ 9:{titulo:'Le Romantique Généreux', cor:['#f2a7b8','#7a3b69'],
+   essencia:'Bienveillant, mûr, avec un cœur immense. Un homme qui a lui aussi connu la douleur et qui sait donc reconnaître la valeur d’un amour vrai.',
+   traços:['Regard doux, présence réconfortante','Humain, aide les autres sans rien attendre en retour','Artiste ou très sensible','Émotionnellement mûr'],
+   ama:'Il aime avec abandon et pardon. Il comprend vos cicatrices parce qu’il a les siennes. C’est l’amour qui referme les cycles.',
+   reconhecer:'Le lien arrive souvent après une fin importante dans votre vie — comme si l’univers faisait de la place pour lui.',
+   cuidado:'Il ne vient pas pour être sauvé, ni pour vous sauver. Il vient pour faire le chemin avec vous.'}
 };
 
 /* ---------- padrões de decepção (vindo do quiz) ---------- */
 MA.PADROES = {
-  indisponivel:{nome:'A Armadilha do Homem Indisponível', txt:'Você tende a se conectar com homens que estão emocionalmente fechados — e passa a relação tentando “abrir a porta” deles. Isso nasce da crença de que amor precisa ser conquistado com esforço. Não precisa.'},
-  some:{nome:'O Ciclo do Encanto e Sumiço', txt:'Você é atraída por intensidade no começo: muita atenção, muitas promessas… e depois o silêncio. Seu coração confunde ansiedade com paixão. O amor certo é constante, não uma montanha-russa.'},
-  controle:{nome:'O Padrão do Controle Disfarçado de Cuidado', txt:'Você já confundiu ciúme e cobrança com demonstração de amor. Depois de tanto se sentir pouco amada, qualquer controle parecia interesse. Amor de verdade te dá segurança e liberdade ao mesmo tempo.'},
-  acomodado:{nome:'O Padrão da Mulher que Carrega a Relação', txt:'Você acaba ao lado de homens acomodados e assume o papel de quem resolve, cuida e puxa tudo. Com o tempo, você se esgota e se sente sozinha mesmo acompanhada.'}
+  indisponivel:{nome:'Le Piège de l’Homme Indisponible', txt:'Vous avez tendance à vous attacher à des hommes émotionnellement fermés — et vous passez la relation à essayer de leur « ouvrir la porte ». Cela vient de la croyance que l’amour doit se mériter à force d’efforts. Ce n’est pas le cas.'},
+  some:{nome:'Le Cycle du Coup de Foudre et du Silence', txt:'Vous êtes attirée par l’intensité du début : beaucoup d’attention, beaucoup de promesses… puis le silence. Votre cœur confond l’anxiété avec la passion. Le bon amour est constant, pas des montagnes russes.'},
+  controle:{nome:'Le Schéma du Contrôle Déguisé en Attention', txt:'Vous avez déjà confondu jalousie et reproches avec des preuves d’amour. Après vous être si souvent sentie mal aimée, le moindre contrôle ressemblait à de l’intérêt. Le vrai amour vous apporte à la fois sécurité et liberté.'},
+  acomodado:{nome:'Le Schéma de la Femme qui Porte la Relation', txt:'Vous finissez aux côtés d’hommes passifs et vous prenez le rôle de celle qui règle tout, prend soin de tout et porte tout. Avec le temps, vous vous épuisez et vous vous sentez seule, même à deux.'}
 };
 MA.ENTREGA = {
-  rapido:'Você se entrega rápido porque tem muito amor para dar. O ajuste é deixar que ele mostre consistência antes de você mostrar tudo.',
-  testa:'Você testa antes de confiar — é a sua proteção depois das feridas. O ajuste é observar atitudes, não criar provas.',
-  anula:'Você costuma se anular para manter a relação. O ajuste é lembrar: quem te ama quer te ver inteira, não menor.',
-  foge:'Você foge quando sente que vai se apegar. O ajuste é perceber que o medo não é um sinal de perigo — às vezes é só o novo chegando.'
+  rapido:'Vous vous donnez vite parce que vous avez beaucoup d’amour à offrir. L’ajustement : le laisser montrer sa constance avant de tout lui montrer.',
+  testa:'Vous testez avant de faire confiance — c’est votre protection après les blessures. L’ajustement : observer ses actes, plutôt que d’inventer des épreuves.',
+  anula:'Vous avez tendance à vous effacer pour que la relation tienne. L’ajustement : vous rappeler que celui qui vous aime veut vous voir entière, pas plus petite.',
+  foge:'Vous fuyez quand vous sentez que vous allez vous attacher. L’ajustement : comprendre que la peur n’est pas un signal de danger — parfois, c’est juste la nouveauté qui arrive.'
 };
 
 /* ---------- retrato simbólico (SVG gerado) ---------- */
 MA.retrato = function(n){
   const [c1,c2] = MA.PERFIS[n].cor;
   let estrelas=''; for(let i=0;i<26;i++){const x=(i*73+n*31)%320,y=(i*41+n*17)%400,r=((i*7)%3)*0.6+0.4; estrelas+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.3+((i*13)%7)/10}"/>`;}
-  return `<svg class="portrait" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrato simbólico do perfil ${MA.PERFIS[n].titulo}">
+  return `<svg class="portrait" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portrait symbolique du profil ${MA.PERFIS[n].titulo}">
   <defs><radialGradient id="g${n}" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="${c1}" stop-opacity=".9"/><stop offset=".55" stop-color="${c2}" stop-opacity=".55"/><stop offset="1" stop-color="#1a0f1f"/></radialGradient>
   <linearGradient id="s${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0f1f" stop-opacity=".95"/><stop offset="1" stop-color="#2a1430"/></linearGradient></defs>
   <rect width="320" height="400" fill="url(#g${n})"/>${estrelas}
@@ -163,7 +165,7 @@ MA.foto = function(nasc, amor){
 // retorna HTML da foto (ou o retrato SVG se ainda não houver fotos)
 MA.imagemPerfil = function(nasc, amor){
   const src=MA.foto(nasc,amor);
-  return src ? `<img class="portrait" src="${src}" alt="Retrato ilustrativo do perfil ${MA.PERFIS[amor].titulo}" style="aspect-ratio:4/5;object-fit:cover">` : MA.retrato(amor);
+  return src ? `<img class="portrait" src="${src}" alt="Portrait illustratif du profil ${MA.PERFIS[amor].titulo}" style="aspect-ratio:4/5;object-fit:cover">` : MA.retrato(amor);
 };
 
 /* ---------- salvar lead (Google Form, padrão iframe) ---------- */

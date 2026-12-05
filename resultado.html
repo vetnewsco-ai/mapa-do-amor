@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Seu Mapa do Amor Completo</title>
+<title>Votre Carte de l'Amour Complète</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -14,13 +14,13 @@
 <main class="wrap">
 
 <section id="pedir" class="step">
-  <span class="kicker">✦ Mapa do Amor Completo</span>
-  <h2>Pagamento confirmado. <em>Vamos abrir seu mapa.</em></h2>
-  <p class="mt8">Digite os mesmos dados que você usou no quiz.</p>
+  <span class="kicker">✦ Carte de l'Amour Complète</span>
+  <h2>Paiement confirmé. <em>Ouvrons votre carte.</em></h2>
+  <p class="mt8">Saisissez les mêmes informations que dans le quiz.</p>
   <form id="f">
-    <label for="nome">Nome completo de nascimento</label><input id="nome" required>
-    <label for="nasc">Data de nascimento</label><input id="nasc" type="date" required>
-    <button class="btn mt16">Abrir meu Mapa Completo →</button>
+    <label for="nome">Prénom(s) et nom de naissance</label><input id="nome" required>
+    <label for="nasc">Date de naissance</label><input id="nasc" type="date" required>
+    <button class="btn mt16">Ouvrir ma Carte Complète →</button>
   </form>
 </section>
 
@@ -35,86 +35,86 @@ function render(D){
   const pad=MA.PADROES[R.padrao]||MA.PADROES.some;
   const pn=MA.primeiroNome(D.nome);
   const jan = M.janelas.length ? M.janelas.map(j=>`<span class="chip">${MA.mesNome(j.dt)}${j.mesP===6?' ♥':''}</span>`).join('')
-            : '<p>Seu ciclo atual é de preparação: use os próximos meses para fechar feridas antigas.</p>';
+            : '<p>Votre cycle actuel est un cycle de préparation : profitez des prochains mois pour refermer les anciennes blessures.</p>';
   document.getElementById('mapa').innerHTML=`
   <div class="center">
-    <span class="kicker">✦ Mapa do Amor Completo</span>
-    <h1>${pn}, este é o <em>seu</em> mapa.</h1>
-    <p class="mt8">Número do coração <b class="gold">${M.amor}</b> · Expressão ${M.expressao} · Destino ${M.destino} · Ano pessoal ${M.anoPessoal}</p>
+    <span class="kicker">✦ Carte de l'Amour Complète</span>
+    <h1>${pn}, voici <em>votre</em> carte.</h1>
+    <p class="mt8">Nombre du cœur <b class="gold">${M.amor}</b> · Expression ${M.expressao} · Destinée ${M.destino} · Année personnelle ${M.anoPessoal}</p>
   </div>
 
   <div class="card mt24 center">
-    <p class="tag">Retrato ilustrativo do seu par compatível</p>
+    <p class="tag">Portrait illustratif de votre partenaire idéal</p>
     <div class="mt16">${MA.imagemPerfil(D.nasc,M.amor)}</div>
     <h2 class="mt16">${P.titulo}</h2>
     <p class="mt8">${P.essencia}</p>
   </div>
 
   <div class="card mt16">
-    <h3>Como ele é</h3>
+    <h3>Qui il est</h3>
     <ul class="list">${P.traços.map(t=>`<li>${t}</li>`).join('')}</ul>
   </div>
 
-  <div class="card mt16"><h3>Como ele ama</h3><p class="mt8">${P.ama}</p></div>
+  <div class="card mt16"><h3>Comment il aime</h3><p class="mt8">${P.ama}</p></div>
 
-  <div class="card mt16"><h3>Como reconhecer quando ele aparecer</h3><p class="mt8">${P.reconhecer}</p></div>
+  <div class="card mt16"><h3>Comment le reconnaître quand il apparaîtra</h3><p class="mt8">${P.reconhecer}</p></div>
 
   <div class="card mt16 center">
-    <h3>Suas letras de afinidade</h3>
+    <h3>Vos lettres d'affinité</h3>
     <div class="big-letter mt16" style="font-size:64px">${M.letrasAfinidade.join(' · ')}</div>
-    <p class="mt8">Na numerologia, estas letras vibram no número ${M.amor}, o mesmo do seu coração. Nomes que começam com elas tendem a carregar uma energia que conversa com a sua.</p>
+    <p class="mt8">En numérologie, ces lettres vibrent sur le nombre ${M.amor}, le même que celui de votre cœur. Les prénoms qui commencent par elles portent souvent une énergie qui résonne avec la vôtre.</p>
   </div>
 
   <div class="card mt16">
-    <h3>Seus meses mais favoráveis para o amor</h3>
-    <p class="mt8">Meses em que seu ciclo pessoal entra nas vibrações 2 (encontro) e 6 (amor e compromisso ♥). São janelas para se abrir, sair, aceitar convites e conversar sobre o futuro.</p>
+    <h3>Vos mois les plus favorables à l'amour</h3>
+    <p class="mt8">Les mois où votre cycle personnel entre dans les vibrations 2 (rencontre) et 6 (amour et engagement ♥). Ce sont des moments pour vous ouvrir, sortir, accepter les invitations et parler d'avenir.</p>
     <div class="mt16">${jan}</div>
   </div>
 
   <div class="card mt16">
-    <p class="tag">Seu padrão</p>
+    <p class="tag">Votre schéma</p>
     <h3 class="mt8">${pad.nome}</h3>
     <p class="mt8">${pad.txt}</p>
     <p class="mt8">${MA.ENTREGA[R.entrega]||''}</p>
   </div>
 
   <div class="card mt16" style="border-color:#8a5a6e">
-    <h3>⚠️ O alerta do seu mapa</h3>
+    <h3>⚠️ L'alerte de votre carte</h3>
     <p class="mt8">${P.cuidado}</p>
   </div>
 
   <div class="card mt16">
-    <h3>Se ele já está do seu lado…</h3>
-    <p class="mt8">Compare o homem que está com você com o perfil acima. Não pela aparência — pelas atitudes. Se ele age como o <b>${P.titulo}</b>, você tem um sinal forte. Se ele repete <b>${pad.nome.toLowerCase()}</b>, seu mapa está te pedindo atenção.</p>
+    <h3>S'il est déjà à vos côtés…</h3>
+    <p class="mt8">Comparez l'homme qui partage votre vie avec le profil ci-dessus. Pas sur l'apparence — sur les actes. S'il agit comme <b>${P.titulo}</b>, c'est un signe fort. S'il répète <b>${pad.nome.charAt(0).toLowerCase()+pad.nome.slice(1)}</b>, votre carte vous demande d'ouvrir les yeux.</p>
   </div>
 
   <div class="center mt24 noprint">
-    <button class="btn" onclick="print()">Salvar meu mapa em PDF</button>
+    <button class="btn" onclick="print()">Enregistrer ma carte en PDF</button>
   </div>
 
-  <!-- UPSELL: Como superar ele -->
+  <!-- UPSELL: Comment l'oublier -->
   <div class="card mt32 noprint" id="upsell" style="border-color:#c0577a;background:linear-gradient(180deg,#3d1630,#26152d)">
-    <div class="center"><span class="tag">🎁 OFERTA ESPECIAL SÓ PARA QUEM FEZ O MAPA</span></div>
-    <h2 class="center mt16">${['termino','duvida'].includes(R.status) ? pn+', e se você não precisasse <em>esperar ele voltar?</em>' : pn+', e se você pudesse <em>soltar o passado de vez?</em>'}</h2>
-    <p class="center mt8">O perfil do seu mapa só encontra espaço quando o amor antigo sai. Se ainda tem alguém ocupando esse lugar, esta página é para você.</p>
-    <img src="capa-superar.jpg" alt="Capa do guia Como Superar Ele em 10 Passos" style="display:block;width:100%;max-width:300px;margin:20px auto 0;border-radius:16px;box-shadow:0 20px 50px -15px rgba(232,122,150,.55)">
-    <h3 class="center mt24">Como Superar Ele <span class="gold">em 10 Passos</span></h3>
-    <p class="center mt8">O guia prático para atravessar o término com <b class="gold">método, autoestima e exercícios que funcionam</b>. Sem esperar mensagem, sem implorar e sem olhar para trás.</p>
+    <div class="center"><span class="tag">🎁 OFFRE SPÉCIALE RÉSERVÉE À CELLES QUI ONT FAIT LEUR CARTE</span></div>
+    <h2 class="center mt16">${['termino','duvida'].includes(R.status) ? pn+', et si vous n\'aviez plus besoin <em>d\'attendre son retour ?</em>' : pn+', et si vous pouviez <em>enfin tourner la page ?</em>'}</h2>
+    <p class="center mt8">Le profil de votre carte ne trouve sa place que lorsque l'ancien amour s'en va. Si quelqu'un occupe encore cette place, cette page est pour vous.</p>
+    <img src="capa-superar.jpg" alt="Couverture du guide Comment l'oublier en 10 étapes" style="display:block;width:100%;max-width:300px;margin:20px auto 0;border-radius:16px;box-shadow:0 20px 50px -15px rgba(232,122,150,.55)">
+    <h3 class="center mt24">Comment l'oublier <span class="gold">en 10 étapes</span></h3>
+    <p class="center mt8">Le guide pratique pour traverser la rupture avec <b class="gold">une méthode, de l'estime de soi et des exercices qui marchent</b>. Sans attendre un message, sans supplier et sans regarder en arrière.</p>
     <ul class="list">
-      <li>O que fazer (e o que <b>nunca</b> fazer) nos primeiros dias depois do término</li>
-      <li>Como parar de pensar nele o dia inteiro, com exercícios mentais simples</li>
-      <li>Como reconstruir a sua autoestima e descobrir quem você é sem esse "nós"</li>
-      <li>Como quebrar o padrão que te faz repetir a mesma dor</li>
-      <li><b>Bônus:</b> plano de 30 dias e respostas prontas se ele aparecer</li>
+      <li>Ce qu'il faut faire (et ne <b>jamais</b> faire) les premiers jours après la rupture</li>
+      <li>Comment arrêter de penser à lui toute la journée, grâce à des exercices mentaux simples</li>
+      <li>Comment reconstruire votre estime de vous et découvrir qui vous êtes sans ce « nous »</li>
+      <li>Comment briser le schéma qui vous fait revivre la même douleur</li>
+      <li><b>Bonus :</b> un plan sur 30 jours et des réponses toutes prêtes s'il refait surface</li>
     </ul>
-    <div class="price mt24"><b>R$ ${CONFIG.UPSELL_PRECO}</b></div>
-    <p class="center" style="font-size:14px">preço exclusivo desta página · acesso imediato</p>
+    <div class="price mt24"><b>${CONFIG.UPSELL_PRECO} €</b></div>
+    <p class="center" style="font-size:14px">prix exclusif à cette page · accès immédiat</p>
     <a class="btn pulse mt16 center" style="text-decoration:none" rel="noopener"
-       href="${CONFIG.CHECKOUT_UPSELL || 'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent('Oi! Fiz o Mapa do Amor e quero o guia Como Superar Ele em 10 Passos.')}">
-       SIM, QUERO O GUIA DOS 10 PASSOS →<small>Pix ou cartão · acesso imediato</small></a>
-    <p class="fine" style="margin-top:12px">Guia educativo de autoestima e superação. Não substitui acompanhamento psicológico.</p>
+       href="${CONFIG.CHECKOUT_UPSELL || 'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent('Bonjour ! J\'ai fait ma Carte de l\'Amour et je voudrais le guide Comment l\'oublier en 10 étapes.')}">
+       OUI, JE VEUX LE GUIDE EN 10 ÉTAPES →<small>Carte bancaire · accès immédiat</small></a>
+    <p class="fine" style="margin-top:12px">Guide éducatif sur l'estime de soi et la reconstruction après une rupture. Il ne remplace pas un accompagnement psychologique.</p>
   </div>
-  <p class="fine">O Mapa do Amor é um conteúdo de autoconhecimento baseado em numerologia, com fins de reflexão e entretenimento. Não é uma previsão garantida sobre pessoas ou acontecimentos. Dúvidas: <a href="https://wa.me/${CONFIG.WHATSAPP}">WhatsApp</a>.</p>`;
+  <p class="fine">La Carte de l'Amour est un contenu de connaissance de soi basé sur la numérologie, à des fins de réflexion et de divertissement. Ce n'est pas une prédiction garantie sur des personnes ou des événements. Une question ? <a href="https://wa.me/${CONFIG.WHATSAPP}">WhatsApp</a>.</p>`;
   document.getElementById('mapa').classList.add('on');
   document.getElementById('pedir').classList.remove('on');
 }
