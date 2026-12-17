@@ -12,13 +12,19 @@ window.CONFIG = {
     fields: { etapa: '', nome: '', nascimento: '', email: '', telefone: '', padrao: '' } // entry.xxxxx
   },
   PRECO: '9,90',          // exibido como "9,90 €"
-  PRECO_CHEIO: '49,90',   // preço riscado
+  PRECO_CHEIO: '',        // preço riscado: na França (lei Omnibus) só pode ser o menor preço REAL dos últimos 30 dias. Vazio = não mostra riscado.
   MOEDA: 'EUR',           // moeda enviada ao Pixel
   WHATSAPP: '5531995618248',
   // Upsell "Comment l'oublier en 10 étapes" (página de resultado e ele-voltar.html).
   // Sem link, o botão abre o WhatsApp com uma mensagem pronta.
   CHECKOUT_UPSELL: 'https://pay.kiwify.com/KEmoeQ3', // checkout França (EUR), antigo BR: pay.kiwify.com.br/nGmckGX
   UPSELL_PRECO: '19,90',
+  // 2º upsell "Votre Année Amoureuse 2027" (página annee-2027-offre.html, entrega em annee-2027.html)
+  CHECKOUT_ANNEE: 'https://pay.kiwify.com/GOGUPSp',
+  ANNEE_PRECO: '14,90',
+  // Order bump "Compatibilité avec son prénom" (5,90 €) fica no checkout da Carte; entrega em compatibilite.html
+  // Leads do quiz no Supabase (deixe vazio para não salvar). anonKey é a chave pública (publishable/anon).
+  SUPABASE_LEADS: { url: '', anonKey: '' },
   // Pixel da Meta (Facebook/Instagram Ads)
   PIXEL_ID: '1182893744227762'
 };
@@ -170,6 +176,7 @@ MA.imagemPerfil = function(nasc, amor){
 
 /* ---------- salvar lead (Google Form, padrão iframe) ---------- */
 MA.salvaLead = function(dados){
+  MA.salvaLeadSupabase(dados);
   const f = CONFIG.LEAD_FORM; if(!f.action) return;
   let ifr = document.getElementById('lead-ifr');
   if(!ifr){ ifr=document.createElement('iframe'); ifr.name=ifr.id='lead-ifr'; ifr.style.display='none'; document.body.appendChild(ifr); }
@@ -180,3 +187,71 @@ MA.salvaLead = function(dados){
 
 MA.guarda = (k,v)=>{ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 MA.le = k=>{ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
+
+/* ---------- número de um prénom (compatibilidade) ---------- */
+MA.numeroNome = n => MA.reduz(MA.limpa(n).replace(/ /g,'').split('').reduce((a,c)=>a+MA.valorLetra(c),0));
+MA.grupo = n => [1,5,7].includes(n)?1:[2,4,8].includes(n)?2:3;
+MA.compat = function(nome, nasc, prenomLui){
+  const M = MA.calcula(nome, nasc), lui = MA.numeroNome(prenomLui);
+  const gA = MA.grupo(M.amor), gB = MA.grupo(lui);
+  let tipo, min, max;
+  if(gA===gB){ tipo='harmonie'; min=86; max=96; }
+  else if(gA===3||gB===3){ tipo='complement'; min=72; max=84; }
+  else { tipo='defi'; min=58; max=70; }
+  let score = min + ((M.amor*7 + lui*3) % (max-min+1));
+  const lettre = MA.limpa(prenomLui).charAt(0);
+  const affinite = M.letrasAfinidade.includes(lettre);
+  if(affinite) score = Math.min(99, score+4);
+  return { M, lui, tipo, score, affinite, lettre, perfil: MA.PERFIS[lui], texte: MA.COMPAT[tipo] };
+};
+MA.COMPAT = {
+ harmonie:{titre:'Harmonie naturelle',
+   forts:'Vos nombres appartiennent à la même famille. Vous vous comprenez sans avoir besoin de tout expliquer : mêmes besoins, même rythme, même façon de voir l’amour. C’est le genre de lien où l’on se sent « à la maison » très vite.',
+   tension:'Le risque, c’est la ressemblance : quand vous avez tous les deux le même défaut, personne ne tire l’autre vers le haut. Attention à la routine et aux non-dits.',
+   conseil:'Ne laissez pas le confort remplacer l’effort. Gardez des surprises, des projets à deux et des conversations honnêtes, même quand tout va bien.'},
+ complement:{titre:'Complémentarité',
+   forts:'Vous ne fonctionnez pas pareil, et c’est votre force : ce qui manque à l’un, l’autre l’apporte. Ensemble, vous formez un couple plus complet que chacun séparément.',
+   tension:'Les différences qui attirent au début peuvent agacer avec le temps. Il faudra accepter que l’autre aime, parle et décide autrement que vous.',
+   conseil:'Dites clairement ce dont vous avez besoin au lieu d’attendre qu’il devine. Votre lien grandit quand chacun reste lui-même sans essayer de changer l’autre.'},
+ defi:{titre:'Un défi qui fait grandir',
+   forts:'C’est une rencontre qui secoue. Il vous pousse hors de votre zone de confort et vous oblige à grandir. Quand ce type de lien fonctionne, il devient très solide.',
+   tension:'Vos besoins de base sont différents : l’un cherche la liberté, l’autre la sécurité. Sans dialogue, ce lien peut vite répéter votre ancien schéma.',
+   conseil:'Observez ses actes plus que ses mots pendant les premiers mois. S’il est constant, ce défi peut devenir votre plus belle histoire. S’il ne l’est pas, votre carte vous a prévenue.'}
+};
+
+/* ---------- ano amoroso 2027 (ano pessoal e meses pessoais) ---------- */
+MA.anoPessoalDe = (nasc, ano) => { const [a,m,d]=nasc.split('-').map(Number); return MA.reduz(d + m + String(ano).split('').reduce((x,y)=>x+ +y,0)); };
+MA.ANNEE = {
+ 1:{titre:'Une année de nouveau départ', txt:'2027 ouvre un nouveau cycle de 9 ans. Ce que vous commencez maintenant en amour peut durer longtemps. C’est l’année pour oser, faire le premier pas et sortir des vieilles habitudes.'},
+ 2:{titre:'L’année de la rencontre', txt:'Le 2 est la vibration du couple. Les liens se forment, les cœurs se rapprochent. C’est une année douce, faite de patience, d’écoute et de rencontres qui comptent.'},
+ 3:{titre:'L’année de la séduction', txt:'Une année sociale, légère et joyeuse. Vous attirez les regards, les invitations se multiplient. Profitez-en, mais gardez les yeux ouverts : tout ce qui brille n’est pas sérieux.'},
+ 4:{titre:'L’année des fondations', txt:'Une année pour construire du solide. Moins de feux d’artifice, plus de preuves concrètes. Idéale pour consolider une relation ou pour poser vos limites.'},
+ 5:{titre:'L’année du changement', txt:'Une année imprévisible et vivante. Rencontres inattendues, voyages, envies de liberté. Parfait pour sortir d’une histoire qui vous éteint ou vivre une passion nouvelle.'},
+ 6:{titre:'L’année de l’amour', txt:'Le 6 est la vibration la plus forte de l’amour et de l’engagement. Couple, famille, projets à deux : 2027 met le cœur au centre de votre vie.'},
+ 7:{titre:'L’année de l’introspection', txt:'Une année tournée vers l’intérieur. Vous comprenez enfin vos schémas et vous devenez plus exigeante. Les rencontres sont plus rares, mais plus profondes.'},
+ 8:{titre:'L’année du pouvoir personnel', txt:'Une année d’affirmation. Vous savez ce que vous valez et vous ne vous contentez plus de miettes. Les relations déséquilibrées se règlent, dans un sens ou dans l’autre.'},
+ 9:{titre:'L’année de la fin d’un cycle', txt:'Une année de bilan et de libération. Ce qui doit partir s’en va. C’est le moment de tourner la page pour arriver légère au prochain cycle.'}
+};
+MA.MOIS = {
+ 1:{tag:'Initiative', txt:'Énergie de départ. Osez le premier pas, inscrivez-vous à une nouvelle activité, dites oui à l’inconnu.', conseil:'Ne restez pas à attendre un message : agissez.'},
+ 2:{tag:'Rencontre ♥', txt:'Mois de rapprochement et de tendresse. Les rencontres ont plus de chances de devenir sérieuses.', conseil:'Acceptez les invitations et prenez le temps d’écouter.'},
+ 3:{tag:'Séduction', txt:'Mois léger, sociable et charmeur. Vous rayonnez et on vous remarque.', conseil:'Amusez-vous, mais ne promettez rien trop vite.'},
+ 4:{tag:'Stabilité', txt:'Mois pour poser des bases. Moins de romance, plus de concret.', conseil:'Observez qui reste constant quand il n’y a pas de magie.'},
+ 5:{tag:'Surprise', txt:'Mois imprévisible : une rencontre inattendue ou un changement soudain.', conseil:'Restez ouverte, mais ne décidez rien sur un coup de tête.'},
+ 6:{tag:'Amour et engagement ♥', txt:'Le mois le plus fort de l’année pour l’amour. Déclarations, projets à deux, rapprochement familial.', conseil:'Parlez d’avenir. C’est le mois pour dire ce que vous voulez vraiment.'},
+ 7:{tag:'Recul', txt:'Mois de réflexion. Vous avez besoin de calme pour comprendre ce que vous ressentez.', conseil:'Prenez du temps pour vous et écoutez votre intuition.'},
+ 8:{tag:'Affirmation', txt:'Mois de pouvoir personnel. Vous posez vos limites et vous exigez le respect.', conseil:'Ne baissez pas vos standards pour garder quelqu’un.'},
+ 9:{tag:'Lâcher-prise', txt:'Mois de fin et de libération. Ce qui ne vous fait plus de bien s’éloigne.', conseil:'Laissez partir. La place libérée attire mieux.'}
+};
+
+/* ---------- salvar lead no Supabase (tabela public.leads, só INSERT) ---------- */
+MA.salvaLeadSupabase = function(dados){
+  const s = CONFIG.SUPABASE_LEADS; if(!s || !s.url || !s.anonKey) return;
+  const corpo = { etapa:dados.etapa||null, nome:dados.nome||null, nascimento:dados.nascimento||null, email:dados.email||null,
+    telefone:dados.telefone||null, padrao:dados.padrao||null, respostas:dados.respostas||null,
+    origem: location.search ? location.search.slice(1,500) : null };
+  try{ fetch(s.url.replace(/\/$/,'')+'/rest/v1/leads', { method:'POST', keepalive:true,
+    headers:{ 'Content-Type':'application/json', apikey:s.anonKey, Authorization:'Bearer '+s.anonKey, Prefer:'return=minimal' },
+    body: JSON.stringify(corpo) }).catch(()=>{}); }catch(e){}
+};
+

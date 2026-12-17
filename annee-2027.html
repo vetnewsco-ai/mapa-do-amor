@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre Année Amoureuse 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+@media print{body{background:#fff;color:#222}.card{border-color:#ddd;background:#fff}p,.list li{color:#333}.noprint{display:none}}
+.mes{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin-top:18px}
+.mes.forte{border-color:var(--rose2)}
+.mes h3{font-size:18px}
+.mes .m{text-transform:capitalize}
+.mes .tag{margin-left:6px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="pedir" class="step on">
+  <span class="kicker">✨ Votre Année Amoureuse 2027</span>
+  <h2>Paiement confirmé. <em>Ouvrons votre année.</em></h2>
+  <p class="mt8">Saisissez votre prénom et votre date de naissance.</p>
+  <form id="f">
+    <label for="nome">Votre prénom</label><input id="nome" required>
+    <label for="nasc">Date de naissance</label><input id="nasc" type="date" required>
+    <div class="err" id="err"></div>
+    <button class="btn mt16">Ouvrir mon année 2027 →</button>
+  </form>
+</section>
+<section id="res" class="step"></section>
+</main>
+<script src="manifesto.js"></script>
+<script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const D=MA.le('mapa-amor'); if(D){ $('nome').value=MA.primeiroNome(D.nome||''); $('nasc').value=D.nasc||''; }
+function render(nome,nasc){
+  const ano=MA.anoPessoalDe(nasc,2027), A=MA.ANNEE[ano], pn=MA.primeiroNome(nome);
+  const meses=[...Array(12)].map((_,i)=>{ const mp=MA.reduz(ano+i+1), X=MA.MOIS[mp];
+    const nomeMes=new Date(2027,i,1).toLocaleDateString('fr-FR',{month:'long'});
+    return {i,mp,X,nomeMes}; });
+  const fortes=meses.filter(m=>m.mp===2||m.mp===6).map(m=>m.nomeMes);
+  $('res').innerHTML=`
+  <span class="kicker">✨ Votre Année Amoureuse 2027</span>
+  <h2>${pn}, voici <em>votre année 2027.</em></h2>
+  <div class="card mt16">
+    <p><span class="tag">ANNÉE PERSONNELLE ${ano}</span></p>
+    <h3 class="mt8">${A.titre}</h3>
+    <p class="mt8">${A.txt}</p>
+    <p class="mt16"><b class="gold">Vos mois les plus forts pour l'amour :</b> ${fortes.length?fortes.join(', '):'aucun mois 2 ou 6 cette année : misez sur les mois d\'initiative (1) et de surprise (5).'}</p>
+  </div>
+  <div class="card mt16">
+    <h3>Mois par mois</h3>
+    ${meses.map(m=>`<div class="mes ${m.mp===2||m.mp===6?'forte':''}">
+      <h3><span class="m">${m.nomeMes}</span> 2027 <span class="tag">${m.X.tag}</span></h3>
+      <p class="mt8">${m.X.txt}</p>
+      <p class="mt8"><b>Conseil :</b> ${m.X.conseil}</p></div>`).join('')}
+  </div>
+  <div class="noprint">
+    <button class="btn mt24" onclick="print()">Enregistrer en PDF →</button>
+    <p class="center mt16"><a href="resultado.html" style="color:var(--rose)">Voir ma Carte de l'Amour →</a></p>
+  </div>
+  <p class="fine">Contenu de connaissance de soi et de divertissement basé sur la numérologie. Ce n'est pas une prédiction garantie sur des personnes ou des événements.</p>`;
+  $('pedir').classList.remove('on'); $('res').classList.add('on'); scrollTo(0,0);
+}
+$('f').onsubmit=e=>{ e.preventDefault();
+  const nome=$('nome').value.trim(), nasc=$('nasc').value;
+  if(!nome) return $('err').textContent='Indiquez votre prénom.';
+  if(!nasc) return $('err').textContent='Indiquez votre date de naissance.';
+  $('err').textContent=''; render(nome,nasc); };
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@
 <!-- 0. ENTRADA -->
 <section class="step on center" id="s-inicio">
   <span class="kicker">✦ Carte de l'Amour · Numérologie</span>
-  <h1>Ce n'est pas <em>un hasard</em> si vous vous êtes trompée si souvent.</h1>
+  <h1 id="hero-tit">Ce n'est pas <em>un hasard</em> si vous vous êtes trompée si souvent.</h1>
   <p class="mt16" style="font-size:18px">Un schéma caché dans votre <b class="gold">nom complet</b> et votre <b class="gold">date de naissance</b> explique pourquoi l'amour vous fait toujours souffrir de la même façon — et révèle le <b class="gold">profil de l'homme qui vous correspond vraiment.</b></p>
   <div class="card mt24" style="text-align:left">
     <p style="color:var(--ink)">En 2 minutes, vous découvrez :</p>
@@ -183,7 +183,13 @@ function goId(id){ go(steps.findIndex(s=>s.id===id)); }
 document.querySelectorAll('[data-go="next"]').forEach(b=>b.onclick=()=>{ if(cur===0) rastrear('ViewContent',{content_name:'Quiz Carte de l\'Amour'}); go(cur+1); });
 document.querySelectorAll('[data-go="checkout"]').forEach(b=>b.onclick=()=>{ document.getElementById('email2').value=''; goId('s-checkout'); });
 document.querySelectorAll('.preco').forEach(e=>e.textContent=CONFIG.PRECO);
-document.querySelectorAll('.preco-cheio').forEach(e=>e.textContent=CONFIG.PRECO_CHEIO);
+// Título sazonal da Saint-Valentin: automático de 1 a 14/02, ou forçado com ?sv=1 no link do anúncio
+(function(){
+  const h=new Date(), q=new URLSearchParams(location.search);
+  const sv = q.get('sv')==='1' || (h.getMonth()===1 && h.getDate()<=14);
+  if(sv) document.getElementById('hero-tit').innerHTML='Avant le <em>14 février</em>, découvrez enfin qui il est vraiment.';
+})();
+document.querySelectorAll('.preco-cheio').forEach(e=>{ if(CONFIG.PRECO_CHEIO) e.textContent=CONFIG.PRECO_CHEIO; else e.closest('s').remove(); });
 
 const emailOk = e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 let D=null, M=null;
