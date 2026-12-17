@@ -12,7 +12,7 @@ window.CONFIG = {
     fields: { etapa: '', nome: '', nascimento: '', email: '', telefone: '', padrao: '' } // entry.xxxxx
   },
   PRECO: '9,90',          // exibido como "9,90 €"
-  PRECO_CHEIO: '49,90',   // preço riscado
+  PRECO_CHEIO: '',        // preço riscado: na França (lei Omnibus) só pode ser o menor preço REAL dos últimos 30 dias. Vazio = não mostra riscado.
   MOEDA: 'EUR',           // moeda enviada ao Pixel
   WHATSAPP: '5531995618248',
   // Upsell "Comment l'oublier en 10 étapes" (página de resultado e ele-voltar.html).
