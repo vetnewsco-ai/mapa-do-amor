@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre Année Amoureuse 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero-img{display:block;width:100%;max-width:340px;margin:22px auto 0;border-radius:18px;box-shadow:0 24px 60px -18px rgba(232,122,150,.6)}
+  .btn-nao{display:block;width:100%;margin-top:14px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:600 15px/1.3 'Inter',sans-serif;text-align:center;text-decoration:none}
+  .btn-nao:hover,.btn-nao:focus{border-color:var(--rose)}
+  .decline{display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--mute);text-decoration:underline}
+  .bar{background:#5a2140;color:var(--ink);text-align:center;font-size:14px;font-weight:600;padding:10px 16px}
+  .step-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--rose2);color:#2a0d1c;font-weight:700;font-size:14px;flex:none}
+  .passos{display:grid;gap:12px;margin-top:16px}
+  .passos div{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+
+.mois-ex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.mois-ex span{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.mois-ex span.h{border-color:var(--rose2);color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar">⏳ Dernière étape avant votre résultat :</div>
+<main class="wrap">
+  <div class="center">
+    <span class="kicker">🎁 Offre unique · réservée à cette page</span>
+    <h1 id="tit">Votre carte dit <em>qui</em> il est.<br>Savez-vous <em>quand</em> il arrive ?</h1>
+    <p class="mt16" style="font-size:18px">En numérologie, chaque mois de 2027 a une vibration différente pour vous. Certains ouvrent la porte à l'amour. D'autres sont faits pour vous protéger. <b class="gold">Rater le bon mois, c'est parfois rater la bonne personne.</b></p>
+  </div>
+  <div class="card mt24">
+    <h2>Votre Année Amoureuse <span class="gold">2027</span></h2>
+    <p class="mt8">Votre calendrier amoureux personnel, calculé avec votre date de naissance, mois par mois :</p>
+    <ul class="list">
+      <li><b>Votre année personnelle 2027</b> : le grand thème de votre vie amoureuse cette année</li>
+      <li>Les <b>mois de rencontre</b> et les <b>mois d'engagement ♥</b>, où l'énergie de l'amour est la plus forte</li>
+      <li>Les mois pour <b>vous protéger</b>, poser vos limites et ne pas retomber dans le même schéma</li>
+      <li><b>Un conseil concret pour chacun des 12 mois</b>, à relire au début de chaque mois</li>
+      <li>Version à enregistrer en PDF, accessible à vie</li>
+    </ul>
+    <div class="mois-ex"><span>janv.</span><span class="h">févr. ♥</span><span>mars</span><span>avr.</span><span>mai</span><span class="h">juin ♥</span><span>juil.</span><span>août</span><span>sept.</span><span>oct.</span><span class="h">nov. ♥</span><span>déc.</span></div>
+    <p class="fine" style="margin-top:8px">Exemple d'affichage. Vos mois sont calculés pour vous.</p>
+  </div>
+  <div class="card mt16">
+    <h3>Sans votre calendrier, vous allez…</h3>
+    <div class="passos">
+      <div><span class="step-n">✕</span><span>sortir et vous ouvrir au mauvais moment, puis vous demander pourquoi rien ne se passe</span></div>
+      <div><span class="step-n">✕</span><span>laisser passer vos mois les plus favorables sans même le savoir</span></div>
+    </div>
+    <h3 class="mt24">Avec lui, vous allez :</h3>
+    <div class="passos">
+      <div><span class="step-n">✓</span><span>savoir quand accepter les invitations et quand prendre du recul</span></div>
+      <div><span class="step-n">✓</span><span>aborder 2027 avec un plan, pas avec de l'espoir au hasard</span></div>
+    </div>
+  </div>
+  <div class="card mt24 center" style="border-color:#c0577a;background:linear-gradient(180deg,#3d1630,#26152d)">
+    <p><span class="tag">PRIX UNIQUE SUR CETTE PAGE</span></p>
+    <div class="price"><b><span id="preco"></span> €</b></div>
+    <p style="font-size:14px">paiement unique · accès immédiat · carte bancaire</p>
+    <a id="cta" class="btn pulse mt16" style="text-decoration:none" rel="noopener">OUI, JE VEUX MON ANNÉE 2027 →<small>Accès immédiat après le paiement</small></a>
+    <a class="btn-nao" href="resultado.html">Non merci, je préfère avancer sans calendrier →</a>
+  </div>
+  <p class="fine">Contenu de connaissance de soi et de divertissement basé sur la numérologie. Ce n'est pas une prédiction garantie sur des personnes ou des événements.</p>
+</main>
+<script src="app.js"></script>
+<script>
+  document.getElementById('preco').textContent = CONFIG.ANNEE_PRECO;
+  document.getElementById('cta').href = CONFIG.CHECKOUT_ANNEE;
+  rastrear('ViewContent',{content_name:'Année Amoureuse 2027',value:14.90,currency:CONFIG.MOEDA});
+  document.getElementById('cta').addEventListener('click', () => rastrear('InitiateCheckout',{content_name:'Année Amoureuse 2027',value:14.90,currency:CONFIG.MOEDA}));
+  const D = MA.le('mapa-amor');
+  if (D && D.nome) document.getElementById('tit').innerHTML = MA.primeiroNome(D.nome) + ', votre carte dit <em>qui</em> il est.<br>Savez-vous <em>quand</em> il arrive ?';
+</script>
+</body>
+</html>

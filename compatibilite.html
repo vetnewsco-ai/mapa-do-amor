@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compatibilité avec son prénom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+@media print{body{background:#fff;color:#222}.card{border-color:#ddd;background:#fff}p,.list li{color:#333}.noprint{display:none}}
+.score{font:700 64px/1 'Playfair Display',serif;color:var(--gold);margin:8px 0}
+.barra{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--rose2),var(--gold))}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="pedir" class="step on">
+  <span class="kicker">💘 Compatibilité avec son prénom</span>
+  <h2>Est-il fait <em>pour vous ?</em></h2>
+  <p class="mt8">Saisissez vos informations (les mêmes que dans votre Carte de l'Amour), puis son prénom.</p>
+  <form id="f">
+    <label for="nome">Vos prénom(s) et nom de naissance</label><input id="nome" required>
+    <label for="nasc">Votre date de naissance</label><input id="nasc" type="date" required>
+    <label for="lui">Son prénom</label><input id="lui" required placeholder="Ex. : Julien">
+    <div class="err" id="err"></div>
+    <button class="btn mt16">Calculer notre compatibilité →</button>
+  </form>
+</section>
+<section id="res" class="step"></section>
+</main>
+<script src="manifesto.js"></script>
+<script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const D=MA.le('mapa-amor'); if(D){ $('nome').value=D.nome||''; $('nasc').value=D.nasc||''; }
+function render(nome,nasc,lui){
+  const C=MA.compat(nome,nasc,lui), T=C.texte, pn=MA.primeiroNome(nome), pl=MA.primeiroNome(lui);
+  $('res').innerHTML=`
+  <span class="kicker">💘 Votre compatibilité</span>
+  <h2>${pn} & ${pl}</h2>
+  <div class="card mt16 center">
+    <div class="score">${C.score}%</div>
+    <div class="barra"><i style="width:${C.score}%"></i></div>
+    <p><b class="gold">${T.titre}</b></p>
+    <p class="mt8" style="font-size:14px">Votre nombre du cœur : <b>${C.M.amor}</b> · Le nombre de son prénom : <b>${C.lui}</b></p>
+  </div>
+  <div class="card mt16">
+    <h3>Son prénom vibre sur le ${C.lui} : ${C.perfil.titulo}</h3>
+    <p class="mt8">${C.perfil.essencia}</p>
+    <p class="mt8"><b>Comment il aime :</b> ${C.perfil.ama}</p>
+  </div>
+  <div class="card mt16"><h3>✓ Vos points forts</h3><p class="mt8">${T.forts}</p></div>
+  <div class="card mt16"><h3>⚠️ Vos points de tension</h3><p class="mt8">${T.tension}</p></div>
+  <div class="card mt16"><h3>✦ Lettre d'affinité</h3><p class="mt8">${C.affinite
+     ? `Son prénom commence par <b class="gold">${C.lettre}</b>, l'une de vos lettres d'affinité (${C.M.letrasAfinidade.join(' · ')}). C'est un signe de résonance fort avec votre cœur.`
+     : `Son prénom commence par <b>${C.lettre}</b>. Vos lettres d'affinité sont <b class="gold">${C.M.letrasAfinidade.join(' · ')}</b> : ce n'est pas un obstacle, mais la connexion se construira davantage avec le temps qu'au premier regard.`}</p></div>
+  <div class="card mt16"><h3>💌 Le conseil de votre carte</h3><p class="mt8">${T.conseil}</p>
+     <p class="mt8">Et surtout : comparez-le au profil de votre carte, <b>${C.M.perfil.titulo}</b>. Pas sur l'apparence, sur les actes.</p></div>
+  <div class="noprint">
+    <button class="btn mt24" onclick="document.getElementById('res').classList.remove('on');document.getElementById('pedir').classList.add('on');document.getElementById('lui').value='';scrollTo(0,0)">Tester un autre prénom →</button>
+    <button class="btn-nao mt16" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink)" onclick="print()">Enregistrer en PDF</button>
+    <p class="center mt16"><a href="resultado.html" style="color:var(--rose)">Revoir ma Carte de l'Amour →</a></p>
+  </div>
+  <p class="fine">Contenu de connaissance de soi et de divertissement basé sur la numérologie. Ce n'est pas une prédiction garantie sur des personnes ou des événements.</p>`;
+  $('pedir').classList.remove('on'); $('res').classList.add('on'); scrollTo(0,0);
+}
+$('f').onsubmit=e=>{ e.preventDefault();
+  const nome=$('nome').value.trim().replace(/\s+/g,' '), nasc=$('nasc').value, lui=$('lui').value.trim();
+  if(nome.split(' ').length<2) return $('err').textContent='Indiquez votre nom complet (prénom et nom).';
+  if(!nasc) return $('err').textContent='Indiquez votre date de naissance.';
+  if(!MA.limpa(lui).trim()) return $('err').textContent='Indiquez son prénom.';
+  $('err').textContent=''; MA.guarda('mapa-amor',Object.assign(D||{},{nome,nasc})); render(nome,nasc,lui); };
+</script>
+</body>
+</html>
