@@ -41,6 +41,18 @@ window.CONFIG = {
   fbq('track', 'PageView');
 })();
 // Dispara um evento do Pixel sem quebrar a página se o Pixel estiver bloqueado
+// Guarda as UTMs do anúncio (1ª visita) e repassa para os checkouts da Kiwify
+(function(){ try {
+  var q=new URLSearchParams(location.search), u={}, k=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'];
+  k.forEach(function(n){ if(q.get(n)) u[n]=q.get(n).slice(0,200); });
+  if (Object.keys(u).length) localStorage.setItem('ma-utm', JSON.stringify(u));
+} catch(e){} })();
+window.comUtm = function(url){ try {
+  if(!url || url.indexOf('pay.kiwify.com')<0) return url;
+  var u=JSON.parse(localStorage.getItem('ma-utm')||'{}'), x=new URL(url);
+  Object.keys(u).forEach(function(n){ x.searchParams.set(n,u[n]); });
+  return x.toString();
+} catch(e){ return url; } };
 window.rastrear = function(evento, dados){ try { window.fbq && fbq('track', evento, dados || {}); } catch(e){} };
 
 /* ---------- utilidades ---------- */

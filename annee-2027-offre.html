@@ -69,7 +69,7 @@
 <script src="app.js"></script>
 <script>
   document.getElementById('preco').textContent = CONFIG.ANNEE_PRECO;
-  document.getElementById('cta').href = CONFIG.CHECKOUT_ANNEE;
+  document.getElementById('cta').href = comUtm(CONFIG.CHECKOUT_ANNEE);
   rastrear('ViewContent',{content_name:'Année Amoureuse 2027',value:14.90,currency:CONFIG.MOEDA});
   document.getElementById('cta').addEventListener('click', () => rastrear('InitiateCheckout',{content_name:'Année Amoureuse 2027',value:14.90,currency:CONFIG.MOEDA}));
   const D = MA.le('mapa-amor');

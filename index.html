@@ -249,7 +249,7 @@ document.getElementById('f-check').onsubmit=e=>{
   MA.salvaLead({etapa:'checkout',nome:D.nome,nascimento:D.nasc,email:D.email,telefone:tel,padrao:R.padrao||''});
   rastrear('InitiateCheckout',{content_name:'Carte de l\'Amour',value:9.90,currency:CONFIG.MOEDA});
   if(!CONFIG.CHECKOUT_URL){ alert('Checkout ainda não configurado (CONFIG.CHECKOUT_URL em app.js). Abrindo o resultado para teste.'); location.href='resultado.html'; return; }
-  setTimeout(()=>location.href=CONFIG.CHECKOUT_URL,600);
+  setTimeout(()=>location.href=comUtm(CONFIG.CHECKOUT_URL),600);
 };
 </script>
 </body>

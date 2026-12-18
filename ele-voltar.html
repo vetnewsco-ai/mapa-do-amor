@@ -72,7 +72,7 @@
 <script src="app.js"></script>
 <script>
   document.getElementById('preco').textContent = CONFIG.UPSELL_PRECO;
-  document.getElementById('cta').href = CONFIG.CHECKOUT_UPSELL ||
+  document.getElementById('cta').href = comUtm(CONFIG.CHECKOUT_UPSELL) ||
     'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent('Bonjour ! J\'ai fait ma Carte de l\'Amour et je voudrais le guide Comment l\'oublier en 10 étapes.');
   if (!CONFIG.CHECKOUT_UPSELL) document.getElementById('cta').target = '_blank';
   rastrear('ViewContent',{content_name:'Comment l\'oublier',value:19.90,currency:CONFIG.MOEDA});
